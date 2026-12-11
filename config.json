@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "dataset": {
+    "donors": 24,
+    "organoids_per_donor": 4,
+    "image_side": 64
+  }
+}
