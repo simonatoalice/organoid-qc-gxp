@@ -95,3 +95,6 @@ donor_24_organoid_1,17.71,3.959,11.707
 donor_24_organoid_2,5.737,2.667,7.393
 donor_24_organoid_3,5.717,1.736,9.471
 donor_24_organoid_4,6.733,2.451,8.526
+O_BAD_CORRUPT,10.0,2.0,5.0
+O_BAD_RANGE,-2.0,2.0,5.0
+O_BAD_DUP,10.0,2.0,5.0

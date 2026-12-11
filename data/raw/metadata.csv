@@ -96,3 +96,7 @@ donor_24,donor_24_organoid_2,IMG_donor_24_organoid_2,IMG_donor_24_organoid_2.png
 donor_24,donor_24_organoid_3,IMG_donor_24_organoid_3,IMG_donor_24_organoid_3.png,0
 donor_24,donor_24_organoid_4,IMG_donor_24_organoid_4,IMG_donor_24_organoid_4.png,0
 D_ERR,O_BAD_MISSING,IMG_O_BAD_MISSING,IMG_O_BAD_MISSING.png,0
+D_ERR,O_BAD_CORRUPT,IMG_O_BAD_CORRUPT,IMG_O_BAD_CORRUPT.png,0
+D_ERR,O_BAD_RANGE,IMG_O_BAD_RANGE,IMG_O_BAD_RANGE.png,0
+D_ERR,O_BAD_DUP,IMG_O_BAD_DUP,IMG_O_BAD_DUP.png,0
+D_ERR,O_BAD_DUP,IMG_O_BAD_DUP,IMG_O_BAD_DUP.png,0

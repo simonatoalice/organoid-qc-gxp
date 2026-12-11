@@ -114,18 +114,34 @@ def main() -> None:
         })
         activity.append(activity_row)
 
-    # Keep the nominal samples intact and add an explicit QC fixture.
-    missing_id = "O_BAD_MISSING"
-    missing_image_id = f"IMG_{missing_id}"
-    missing_image_file = f"{missing_image_id}.png"
-    _make_image(side, 0.0, image_rng).save(image_dir / missing_image_file)
-    metadata.append({
-        "donor_id": "D_ERR",
-        "organoid_id": missing_id,
-        "image_id": missing_image_id,
-        "image_file": missing_image_file,
-        "synthetic_label": 0,
-    })
+    # Keep the nominal samples intact and add explicit QC fixtures.
+    fixture_kinds = ("MISSING", "CORRUPT", "RANGE", "DUP")
+    for kind in fixture_kinds:
+        organoid_id = f"O_BAD_{kind}"
+        image_id = f"IMG_{organoid_id}"
+        image_path = image_dir / f"{image_id}.png"
+        if kind == "CORRUPT":
+            image_path.write_bytes(b"broken synthetic png")
+        else:
+            _make_image(side, 0.0, image_rng).save(image_path)
+
+        fixture = {
+            "donor_id": "D_ERR",
+            "organoid_id": organoid_id,
+            "image_id": image_id,
+            "image_file": image_path.name,
+            "synthetic_label": 0,
+        }
+        metadata.append(fixture)
+        if kind == "DUP":
+            metadata.append(fixture.copy())
+        if kind != "MISSING":
+            activity.append({
+                "organoid_id": organoid_id,
+                "firing_rate_hz": -2.0 if kind == "RANGE" else 10.0,
+                "burst_rate_min": 2.0,
+                "calcium_events_min": 5.0,
+            })
 
     _write_csv(
         metadata,
@@ -139,7 +155,7 @@ def main() -> None:
     )
     print(f"Wrote {len(metadata)} rows to {raw_dir / 'metadata.csv'}")
     print(f"Wrote {len(activity)} rows to {raw_dir / 'activity.csv'}")
-    print(f"Wrote {len(metadata)} images to {image_dir}")
+    print(f"Wrote {len(rows) + len(fixture_kinds)} image files to {image_dir}")
 
 
 if __name__ == "__main__":
