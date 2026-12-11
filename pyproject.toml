@@ -3,7 +3,7 @@ name = "organoid-portfolio"
 version = "0.1.2"
 description = "Research prototype for organoid data quality and analysis"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["pillow (>=12.1,<13)"]
 
 [build-system]
 requires = ["poetry-core>=2.0,<3.0"]
