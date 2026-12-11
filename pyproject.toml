@@ -1,0 +1,10 @@
+[project]
+name = "organoid-portfolio"
+version = "0.1.0"
+description = "Research prototype for organoid data quality and analysis"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["poetry-core>=2.0,<3.0"]
+build-backend = "poetry.core.masonry.api"
