@@ -114,6 +114,19 @@ def main() -> None:
         })
         activity.append(activity_row)
 
+    # Keep the nominal samples intact and add an explicit QC fixture.
+    missing_id = "O_BAD_MISSING"
+    missing_image_id = f"IMG_{missing_id}"
+    missing_image_file = f"{missing_image_id}.png"
+    _make_image(side, 0.0, image_rng).save(image_dir / missing_image_file)
+    metadata.append({
+        "donor_id": "D_ERR",
+        "organoid_id": missing_id,
+        "image_id": missing_image_id,
+        "image_file": missing_image_file,
+        "synthetic_label": 0,
+    })
+
     _write_csv(
         metadata,
         raw_dir / "metadata.csv",
