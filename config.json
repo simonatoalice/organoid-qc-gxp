@@ -4,5 +4,10 @@
     "donors": 24,
     "organoids_per_donor": 4,
     "image_side": 64
+  },
+  "qc": {
+    "firing_rate_hz_max": 100.0,
+    "burst_rate_min_max": 50.0,
+    "calcium_events_min_max": 100.0
   }
 }

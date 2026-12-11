@@ -1,0 +1,6 @@
+donor_id,organoid_id,image_id,image_file,synthetic_label,area_fraction,mean_intensity,contrast,firing_rate_hz,burst_rate_min,calcium_events_min,image_error,duplicate_id,activity_missing,qc_issues,qc_pass
+D_ERR,O_BAD_MISSING,IMG_O_BAD_MISSING,IMG_O_BAD_MISSING.png,0,0.17626953125,43.88037109375,34.67874108810813,,,,,False,True,missing_modality;missing_or_invalid_firing_rate_hz;missing_or_invalid_burst_rate_min;missing_or_invalid_calcium_events_min,False
+D_ERR,O_BAD_CORRUPT,IMG_O_BAD_CORRUPT,IMG_O_BAD_CORRUPT.png,0,,,,10.0,2.0,5.0,UnidentifiedImageError,False,False,image_corrupt_or_unsafe;missing_or_invalid_area_fraction;missing_or_invalid_mean_intensity;missing_or_invalid_contrast,False
+D_ERR,O_BAD_RANGE,IMG_O_BAD_RANGE,IMG_O_BAD_RANGE.png,0,0.17626953125,44.054931640625,34.791990144543085,-2.0,2.0,5.0,,False,False,out_of_range_firing_rate_hz,False
+D_ERR,O_BAD_DUP,IMG_O_BAD_DUP,IMG_O_BAD_DUP.png,0,0.17626953125,43.84130859375,34.6045279146217,10.0,2.0,5.0,,True,False,duplicate_id,False
+D_ERR,O_BAD_DUP,IMG_O_BAD_DUP,IMG_O_BAD_DUP.png,0,0.17626953125,43.84130859375,34.6045279146217,10.0,2.0,5.0,,True,False,duplicate_id,False
