@@ -221,3 +221,4 @@ __marimo__/
 
 # Other
 extra/
+data/processed/samples.sqlite*

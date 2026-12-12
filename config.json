@@ -9,5 +9,9 @@
     "firing_rate_hz_max": 100.0,
     "burst_rate_min_max": 50.0,
     "calcium_events_min_max": 100.0
+  },
+  "splits": {
+    "test_size": 0.20,
+    "validation_size_from_dev": 0.25
   }
 }
