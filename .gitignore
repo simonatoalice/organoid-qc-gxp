@@ -221,6 +221,10 @@ __marimo__/
 
 # Other
 extra/
-data/processed/samples.sqlite*
-artifacts/models/
-artifacts/model_comparison.json
+# data/processed/samples.sqlite*
+# artifacts/models/
+# artifacts/model_comparison.json
+# artifacts/feature_importance.csv
+# artifacts/feature_importance.png
+# artifacts/stress_tests.json
+# artifacts/evaluation_manifest.json
