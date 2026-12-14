@@ -1,0 +1,24 @@
+name: V1 checks
+
+on: [push, pull_request]
+
+jobs:
+  synthetic-demo:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'poetry==2.5.1'
+      - run: poetry install --no-interaction
+      - name: Rebuild the synthetic benchmark
+        run: |
+          poetry run python -m organoid_portfolio.generate
+          poetry run python -m organoid_portfolio.ingest
+          poetry run python -m organoid_portfolio.pipeline
+          poetry run python -m organoid_portfolio.modeling
+          poetry run python -m organoid_portfolio.evaluation
+      - run: poetry run pytest -q

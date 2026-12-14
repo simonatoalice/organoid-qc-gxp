@@ -9,15 +9,8 @@ from statistics import mean, pstdev
 import torch
 
 from .common import ACTIVITY_FEATURES, FEATURES, load_config
-from .modeling import TinyMLP, _metrics, _write_json, load_partitions, plt
+from .modeling import _metrics, _write_json, load_fusion, load_partitions, plt
 from .qc import qc_reasons
-
-
-def load_fusion(model_dir: Path) -> tuple[TinyMLP, dict]:
-    preprocessing = json.loads((model_dir / "preprocess.json").read_text(encoding="utf-8"))
-    model = TinyMLP(len(preprocessing["features"]), preprocessing["hidden_dim"])
-    model.load_state_dict(torch.load(model_dir / "weights.pt", map_location="cpu", weights_only=True))
-    return model.eval(), preprocessing
 
 
 def permutation_importance(model, inputs, labels, features, baseline_f1, seed, repeats=30) -> list[dict]:

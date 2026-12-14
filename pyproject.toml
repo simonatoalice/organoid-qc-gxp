@@ -3,8 +3,14 @@ name = "organoid-portfolio"
 version = "0.1.7"
 description = "Research prototype for organoid data quality and analysis"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pillow (>=12.1,<13)", "torch (>=2.6,<3)", "scikit-learn (>=1.6,<2)", "matplotlib (>=3.9,<4)"]
+dependencies = ["pillow (>=12.1,<13)", "torch (>=2.6,<3)", "scikit-learn (>=1.6,<2)", "matplotlib (>=3.9,<4)", "fastapi (>=0.115,<1)", "uvicorn (>=0.34,<1)", "pydantic (>=2,<3)"]
 
 [build-system]
 requires = ["poetry-core>=2.0,<3.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "httpx (>=0.28,<1)",
+    "pytest (>=8,<10)"
+]

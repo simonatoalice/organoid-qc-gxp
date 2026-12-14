@@ -35,6 +35,13 @@ class TinyMLP(nn.Sequential):
         return super().forward(inputs).squeeze(-1)
 
 
+def load_fusion(model_dir: Path) -> tuple[TinyMLP, dict]:
+    preprocessing = json.loads((model_dir / "preprocess.json").read_text(encoding="utf-8"))
+    model = TinyMLP(len(preprocessing["features"]), preprocessing["hidden_dim"])
+    model.load_state_dict(torch.load(model_dir / "weights.pt", map_location="cpu", weights_only=True))
+    return model.eval(), preprocessing
+
+
 def load_partitions(accepted_path: Path, assignments_path: Path) -> dict[str, list[AcceptedOrganoid]]:
     rows = read_accepted(accepted_path)
     accepted = {row.organoid_id: row for row in rows}
