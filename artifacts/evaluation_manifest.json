@@ -1,0 +1,16 @@
+{
+  "model": "AB_fusion",
+  "split": "test",
+  "samples": 20,
+  "seed": 42,
+  "permutation_repeats": 30,
+  "noise_seed": 119,
+  "noise_sd": 0.35,
+  "intensity_shift_sd": 0.8,
+  "torch_version": "2.15.0",
+  "accepted_sha256": "10a2c072f8a440200e4a231f6ba12931eeb0f14c53c3be1a3b0e639df445a0b7",
+  "split_sha256": "5dbdd3f9d0a2d72b0fa626c5f65708b3dca329816674c4dab35e982c251b7706",
+  "weights_sha256": "3e7bcdf1dba259be9071911b1357b9cf5664756d6a361fbf767eef283f16bb13",
+  "preprocess_sha256": "8db80236cbb10ff772a0ec1a6c4648d6c1acd4c048ca337d15cb6a9fed86eca1",
+  "comparison_sha256": "d9fea981b0cc6c8a8bd0c389516442d8b50c03823416257471848e0f461f4fc5"
+}
