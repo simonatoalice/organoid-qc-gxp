@@ -13,5 +13,12 @@
   "splits": {
     "test_size": 0.20,
     "validation_size_from_dev": 0.25
+  },
+  "training": {
+    "epochs": 65,
+    "patience": 10,
+    "batch_size": 16,
+    "learning_rate": 0.015,
+    "hidden_dim": 16
   }
 }

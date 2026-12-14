@@ -222,3 +222,5 @@ __marimo__/
 # Other
 extra/
 data/processed/samples.sqlite*
+artifacts/models/
+artifacts/model_comparison.json
