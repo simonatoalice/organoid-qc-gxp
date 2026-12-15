@@ -173,7 +173,6 @@ def main() -> None:
     assignments = Path("artifacts/split_assignments.csv")
     accepted = Path("data/processed/quality_checked.csv")
     partitions = load_partitions(accepted, assignments)
-    torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     report = {
         "seed": config["seed"], "training": config["training"],

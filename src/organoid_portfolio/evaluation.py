@@ -41,7 +41,6 @@ def _missing_activity(test_rows, qc_config) -> dict:
 
 
 def main() -> None:
-    torch.set_num_threads(1)
     config = load_config()
     artifacts = Path("artifacts")
     model_dir = artifacts / "models" / "AB_fusion"
