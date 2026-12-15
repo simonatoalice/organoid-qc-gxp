@@ -1,6 +1,6 @@
 [project]
 name = "organoid-portfolio"
-version = "0.1.8"
+version = "0.1.9"
 description = "Research prototype for organoid data quality and analysis"
 requires-python = ">=3.12,<3.13"
 dependencies = ["pillow (>=12.1,<13)", "torch (>=2.6,<3)", "scikit-learn (>=1.6,<2)", "matplotlib (>=3.9,<4)", "fastapi (>=0.115,<1)", "uvicorn (>=0.34,<1)", "pydantic (>=2,<3)"]
