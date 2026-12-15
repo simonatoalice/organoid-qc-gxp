@@ -221,6 +221,10 @@ __marimo__/
 
 # Other
 extra/
+.venv-real/
+# data/real/
+# reports/real_imaging/
+# reports/assays/
 # data/processed/samples.sqlite*
 # artifacts/models/
 # artifacts/model_comparison.json

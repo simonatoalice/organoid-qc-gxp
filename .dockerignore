@@ -1,6 +1,8 @@
 .git/
 .venv/
+.venv-real/
 extra/
 data/
 tests/
+tests_phase2/
 **/__pycache__/

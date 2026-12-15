@@ -81,6 +81,6 @@ The image serves the saved fusion checkpoint and can be tested through the same 
 
 The [V1 technical note](docs/v1-technical-note.md) documents the benchmark design, recorded results, and limitations.
 
-The repository currently implements the synthetic V1 workflow through API serving and local verification. V2 is planned as a separate real-data imaging experiment with segmentation and longitudinal 2D measurements. It uses a different target and evaluation protocol.
+The repository currently implements the synthetic V1 workflow through API serving and local verification. The [V2 imaging extension](docs/v2-real-imaging.md) uses a separate environment and evaluation protocol for segmentation and longitudinal 2D measurements. The official dataset audit and evaluation are upcoming milestones.
 
 AI assistance was used during development and documentation. See [LICENSE](LICENSE) for Apache 2.0 terms.
