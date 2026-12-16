@@ -16,8 +16,10 @@ These tests use generated fixtures. They cover archive parsing, grouped splittin
 
 R01 verification on macOS arm64 with Python 3.12.8 and PyTorch 2.10.0 passed all seven V2 fixture tests. The seven V1 tests also passed in the existing Poetry environment.
 
-## Next milestone
+## Official archive audit
 
-R02 starts with the official dataset archive. The audit checks its published checksum, builds an image–mask manifest, and checks whether the documented formats and identities match the archive. Training on the official data follows the audit and grouped split. The optional assay code requires a separate workbook and documented sample mapping before it can support descriptive contrasts.
+R02 verified the [official Zenodo archive](https://doi.org/10.5281/zenodo.10301912) against MD5 `53e6b41af957ac33c03b927e0fbe69aa`. The ZIP contains 1,407 image–mask pairs for 64 organoids across four clones, with 703 Lab A acquisitions and 704 Lab B acquisitions. All pairs passed structural checks. Organoid, clone, day, and lab parsed from the image IDs matched the original CSV. The local report is `reports/real_imaging/audit01/audit.csv`.
+
+One SHA-256 group contains 16 byte-identical TIFFs, `org01_wt2D_d05_LabB` through `org16_wt2D_d05_LabB`, paired with masks that differ. The raw archive and audit retain all rows. The seed-42 split check rejects the full dataset because identical bytes would cross splits. Resolve and document this group before freezing R03 assignments or training. The optional assay code requires a separate workbook and documented sample mapping before it can support descriptive contrasts.
 
 The overlay and fixture tests derive from the AI-assisted Part II reference accompanying the FREScI portfolio.

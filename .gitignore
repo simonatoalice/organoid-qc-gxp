@@ -223,6 +223,7 @@ __marimo__/
 extra/
 .venv-real/
 # data/real/
+/data/real/brain_organoids/data.zip
 # reports/real_imaging/
 # reports/assays/
 # data/processed/samples.sqlite*
