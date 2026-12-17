@@ -2,6 +2,7 @@ import io
 import zipfile
 import numpy as np
 import pandas as pd
+import pytest
 from PIL import Image
 from fastapi.testclient import TestClient
 from organoid_portfolio.real_imaging.data import manifest, parse_id, pair
@@ -59,13 +60,20 @@ def test_api():
     assert response.json()['morphology']['area_px']>0
 
 
-def test_end_to_end(tmp_path):
+@pytest.mark.parametrize("baselines_only", [False, True])
+def test_end_to_end(tmp_path, baselines_only):
     p=tmp_path/'fixture.zip'; fixture_archive(p)
-    out=tmp_path/'run'; run(p,out,epochs=1,official=False)
+    out=tmp_path/'run'; run(p,out,epochs=1,official=False,baselines_only=baselines_only)
     result=pd.read_csv(out/'summary.csv')
-    assert len(result)==6
+    expected_methods = {'otsu', 'otsu_closed'}
+    if not baselines_only:
+        expected_methods.add('unet')
+    assert set(result.model) == expected_methods
+    assert len(result) == 2 * len(expected_methods)
     assert result.dice.between(0,1).all()
-    assert (out/'paired_labs.csv').exists()
+    assert (out/'paired_labs.csv').exists() == (not baselines_only)
+    assert (out/'unet.pt').exists() == (not baselines_only)
+    assert pd.read_csv(out/'excluded_acquisitions.csv').empty
     assert 'TEST FIXTURE ONLY' in (out/'run.json').read_text()
 
 

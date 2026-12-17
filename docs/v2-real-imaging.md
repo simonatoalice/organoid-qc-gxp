@@ -43,6 +43,27 @@ R01 verification on macOS arm64 with Python 3.12.8 and PyTorch 2.10.0 passed all
 
 R02 verified the [official Zenodo archive](https://doi.org/10.5281/zenodo.10301912) against MD5 `53e6b41af957ac33c03b927e0fbe69aa`. The ZIP contains 1,407 image–mask pairs for 64 organoids across four clones, with 703 Lab A acquisitions and 704 Lab B acquisitions. All pairs passed structural checks. Organoid, clone, day, and lab parsed from the image IDs matched the original CSV. The local report is `reports/real_imaging/audit01/audit.csv`.
 
-One SHA-256 group contains 16 byte-identical TIFFs, `org01_wt2D_d05_LabB` through `org16_wt2D_d05_LabB`, paired with masks that differ. The raw archive and audit retain all rows. The seed-42 split check rejects the full dataset because identical bytes would cross splits. Resolve and document this group before freezing R03 assignments or training. The optional assay code requires a separate workbook and documented sample mapping before it can support descriptive contrasts.
+One SHA-256 group contains 16 byte-identical TIFFs, `org01_wt2D_d05_LabB` through `org16_wt2D_d05_LabB`, paired with masks that differ. The raw archive and audit retain all rows. The R03 analysis excludes all 16 ambiguous acquisitions and records them in `excluded_acquisitions.csv`. The remaining 1,391 acquisitions cover all 64 organoids. The optional assay code requires a separate workbook and documented sample mapping before it can support descriptive contrasts.
+
+## R03 split and baselines
+
+The seed-42 split assigns 40 organoids to train, 12 to validation, and 12 to test. No organoid ID or image hash crosses splits. The held-out test contains 132 Lab A and 129 Lab B acquisitions. The baseline command scores Otsu and Otsu with closing on the same held-out pairs and writes the split, exclusions, per-image metrics and summaries. Dice is averaged by organoid within each lab.
+
+Run this from the repository root with a fresh output directory:
+
+```bash
+PYTHONPATH="$PWD/src" MPLBACKEND=Agg .venv-real/bin/python -m organoid_portfolio.real_imaging.run baselines --out reports/real_imaging/r03-baselines --seed 42
+```
+
+The run manifest records the split CSV hash. Use the same archive, exclusions, and seed for the U-Net comparison, then check its split hash against this reference.
+
+The verified R03 split SHA-256 is `d14377a7a9d92d82f78bbc3a4cbac1334f974c6f106c24333059cd36c059478c`.
+
+| Baseline | Lab A mean Dice | Lab B mean Dice |
+|---|---:|---:|
+| Otsu | 0.751 | 0.504 |
+| Otsu with closing | 0.745 | 0.511 |
+
+Both baselines scored lower on Lab B. Closing had a small effect on mean Dice in either lab. These results describe the held-out organoids in this split. [Scores and bootstrap intervals](../reports/real_imaging/r03-baselines/summary.csv)
 
 The overlay and fixture tests derive from the AI-assisted Part II reference accompanying the FREScI portfolio.
