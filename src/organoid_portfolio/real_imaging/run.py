@@ -62,7 +62,8 @@ def prepare_split(audited, out, seed, official):
     return splits
 
 
-def run(path: Path, out: Path, epochs=8, seed=42, official=True, baselines_only=False):
+def run(path: Path, out: Path, epochs=8, seed=42, official=True, baselines_only=False,
+        expected_split_sha256=None):
     # Fresh output prevents stale checkpoints or results masquerading as current.
     out.mkdir(parents=True, exist_ok=False)
     info = dict(source=DOI if official else 'TEST FIXTURE ONLY',
@@ -77,15 +78,18 @@ def run(path: Path, out: Path, epochs=8, seed=42, official=True, baselines_only=
     df = prepare_split(audited, out, seed, official)
     info.update(images=len(df), organoids=df.organoid_id.nunique(),
                 excluded_images=len(audited)-len(df), split_sha256=digest(out/'splits.csv'))
+    (out/'run.json').write_text(json.dumps(info,indent=2))
+    if expected_split_sha256 is not None and info['split_sha256'] != expected_split_sha256:
+        raise ValueError(f"Split hash mismatch: {info['split_sha256']} != {expected_split_sha256}")
+    test = df[df.split == 'test']
+    if set(test.lab) != {'LabA','LabB'}:
+        raise ValueError('Both labs required in held-out test')
     model = None
     if not baselines_only:
         history = train(path, df, out/'unet.pt', epochs, seed)
         pd.DataFrame(history).to_csv(out/'history.csv', index=False)
         model = load_model(out/'unet.pt')
     rows = []
-    test = df[df.split == 'test']
-    if set(test.lab) != {'LabA','LabB'}:
-        raise ValueError('Both labs required in held-out test')
     with zipfile.ZipFile(path) as z:
         for idx, row in enumerate(test.to_dict('records')):
             x, y = pair(z, row)
@@ -137,6 +141,7 @@ def main():
     parser.add_argument('--out',type=Path,default=Path('reports/real_imaging/run01'))
     parser.add_argument('--epochs',type=int,default=8)
     parser.add_argument('--seed',type=int,default=42)
+    parser.add_argument('--expected-split-sha256', help='Abort before training or evaluation if the split differs')
     args=parser.parse_args()
     if args.command=='download':
         download(args.archive)
@@ -144,7 +149,8 @@ def main():
         args.out.mkdir(parents=True,exist_ok=False)
         audit(args.archive,args.out)
     else:
-        run(args.archive,args.out,args.epochs,args.seed,baselines_only=args.command=='baselines')
+        run(args.archive,args.out,args.epochs,args.seed,baselines_only=args.command=='baselines',
+            expected_split_sha256=args.expected_split_sha256)
 
 if __name__=='__main__':
     main()

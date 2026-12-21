@@ -101,6 +101,8 @@ def train(path, df, checkpoint, epochs=8, seed=42):
                 val += loss_fn(model(x), y).item()*len(x)
         val /= len(va)
         history.append(dict(epoch=epoch, train_loss=total/len(tr), val_loss=val))
+        print(f'Epoch {epoch}/{epochs}: train loss {total/len(tr):.4f}, validation loss {val:.4f}',
+              flush=True)
         if val < best:
             best = val
             torch.save(model.state_dict(), checkpoint)

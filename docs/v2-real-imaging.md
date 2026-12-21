@@ -66,4 +66,22 @@ The verified R03 split SHA-256 is `d14377a7a9d92d82f78bbc3a4cbac1334f974c6f106c2
 
 Both baselines scored lower on Lab B. Closing had a small effect on mean Dice in either lab. These results describe the held-out organoids in this split. [Scores and bootstrap intervals](../reports/real_imaging/r03-baselines/summary.csv)
 
+## R04 U-Net comparison
+
+The U-Net uses 439 Lab A training acquisitions and 132 Lab A validation acquisitions. The run selects the checkpoint with the lowest validation loss over eight epochs. The evaluation uses the same 261 held-out acquisitions as R03. The command checks the regenerated split hash before training:
+
+```bash
+PYTHONPATH="$PWD/src" MPLBACKEND=Agg .venv-real/bin/python -m organoid_portfolio.real_imaging.run run --out reports/real_imaging/r04-unet --epochs 8 --seed 42 --expected-split-sha256 d14377a7a9d92d82f78bbc3a4cbac1334f974c6f106c24333059cd36c059478c
+```
+
+The verified run matched the R03 split byte for byte and reproduced both sets of Otsu scores. Epoch 8 had the lowest validation loss of 0.1607.
+
+| Method | Lab A mean Dice | Lab B mean Dice |
+|---|---:|---:|
+| Otsu | 0.751 | 0.504 |
+| Otsu with closing | 0.745 | 0.511 |
+| U-Net | 0.933 | 0.705 |
+
+The U-Net had the highest mean Dice in both labs. On Lab B, its mean relative area error was 1.236 (124% when expressed as a percentage). Area measurements on those acquisitions therefore need further error analysis before interpreting growth. [Metrics and bootstrap intervals](../reports/real_imaging/r04-unet/summary.csv)
+
 The overlay and fixture tests derive from the AI-assisted Part II reference accompanying the FREScI portfolio.

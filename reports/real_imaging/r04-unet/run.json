@@ -1,0 +1,25 @@
+{
+  "source": "10.5281/zenodo.10301912",
+  "archive_sha256": "bc2ed56717a65ccd49e27bac92c3b714ca4bb245299698b68baa599c9d510a26",
+  "seed": 42,
+  "epochs": 8,
+  "python": "3.12.8",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-image": "0.26.0",
+    "Pillow": "12.3.0",
+    "torch": "2.10.0",
+    "matplotlib": "3.10.8"
+  },
+  "split_unit": "organoid_id",
+  "train_lab": "LabA",
+  "mode": "full",
+  "status": "complete",
+  "images": 1391,
+  "organoids": 64,
+  "excluded_images": 16,
+  "split_sha256": "d14377a7a9d92d82f78bbc3a4cbac1334f974c6f106c24333059cd36c059478c",
+  "checkpoint_sha256": "08dc48445aed8fb75551f71a906dff7c60c135fc5dce9fe0bee74659c81ee31c"
+}

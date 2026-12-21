@@ -90,6 +90,16 @@ def test_invalid_mask(tmp_path):
         pair(z,row)
 
 
+def test_split_hash_mismatch_stops_before_training(tmp_path):
+    archive = tmp_path / "fixture.zip"
+    fixture_archive(archive)
+    output = tmp_path / "run"
+    with pytest.raises(ValueError, match="Split hash mismatch"):
+        run(archive, output, epochs=1, official=False, expected_split_sha256="0" * 64)
+    assert (output / "splits.csv").exists()
+    assert not (output / "unet.pt").exists()
+
+
 def test_cross_split_duplicate(tmp_path):
     import pytest
     p=tmp_path/'fixture.zip'; fixture_archive(p)
