@@ -1,0 +1,12 @@
+{
+  "source_run": "reports/real_imaging/r04-unet",
+  "split_sha256": "d14377a7a9d92d82f78bbc3a4cbac1334f974c6f106c24333059cd36c059478c",
+  "metrics_sha256": "07f63f43ccce4edb8280537c6aca6ac120b8afdf46c6982b03c6a5353a999d30",
+  "excluded_longitudinal_days": [
+    12
+  ],
+  "relative_growth_reference": "first observed area per organoid, lab and mask source",
+  "ranked_area_errors_include_day_12": true,
+  "trajectory_acquisitions": 213,
+  "status": "complete"
+}

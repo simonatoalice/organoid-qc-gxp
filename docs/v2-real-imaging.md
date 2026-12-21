@@ -84,4 +84,16 @@ The verified run matched the R03 split byte for byte and reproduced both sets of
 
 The U-Net had the highest mean Dice in both labs. On Lab B, its mean relative area error was 1.236 (124% when expressed as a percentage). Area measurements on those acquisitions therefore need further error analysis before interpreting growth. [Metrics and bootstrap intervals](../reports/real_imaging/r04-unet/summary.csv)
 
+## R05 longitudinal phenotyping
+
+The report compares the saved U-Net predictions with the reference masks for each held-out organoid and lab. Area is expressed as a fraction of the image. Each trajectory is also divided by its own first observed area when that area is positive. Day 12 is excluded from trajectories because that day has acquisitions before and after embedding. The ranked error table includes day 12.
+
+```bash
+PYTHONPATH="$PWD/src" MPLBACKEND=Agg .venv-real/bin/python -m organoid_portfolio.real_imaging.phenotyping --source reports/real_imaging/r04-unet --out reports/real_imaging/r05-phenotyping
+```
+
+Across 12 test organoids per lab, the mean absolute relative area error after excluding day 12 was 11.2% on 108 Lab A acquisitions and 127.7% on 105 Lab B acquisitions. Lab B had a positive mean signed relative area error of 126.7%. The largest all-day Lab B error was 1,403% for `org05_wt2D_d12_LabB_after_embedding`. Two of the next largest errors occurred on day 2. Because the first acquisition sets the normalization reference, large early area errors can distort the entire relative trajectory. The measurements describe projected image area and depend on segmentation and acquisition.
+
+[Per-organoid summaries](../reports/real_imaging/r05-phenotyping/per_organoid.csv) · [Ranked errors](../reports/real_imaging/r05-phenotyping/area_errors_ranked.csv) · [Lab A trajectories](../reports/real_imaging/r05-phenotyping/trajectories_LabA.png) · [Lab B trajectories](../reports/real_imaging/r05-phenotyping/trajectories_LabB.png)
+
 The overlay and fixture tests derive from the AI-assisted Part II reference accompanying the FREScI portfolio.

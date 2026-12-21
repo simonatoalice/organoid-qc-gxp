@@ -1,0 +1,3 @@
+lab,organoids,acquisitions,mean_abs_relative_area_error,mean_signed_relative_area_error,mean_abs_area_fraction_error,mean_abs_relative_growth_error,mean_abs_area_fraction_rate_error,organoids_with_relative_growth
+LabA,12,108,0.11236117937122891,0.042459513835442435,0.016336829574019825,0.9879929647156542,0.006049585783923113,12
+LabB,12,105,1.2768027526685464,1.2665442117586814,0.07460840001703654,2.6360285718170284,0.02950436029745851,12
