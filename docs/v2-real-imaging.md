@@ -96,4 +96,24 @@ Across 12 test organoids per lab, the mean absolute relative area error after ex
 
 [Per-organoid summaries](../reports/real_imaging/r05-phenotyping/per_organoid.csv) · [Ranked errors](../reports/real_imaging/r05-phenotyping/area_errors_ranked.csv) · [Lab A trajectories](../reports/real_imaging/r05-phenotyping/trajectories_LabA.png) · [Lab B trajectories](../reports/real_imaging/r05-phenotyping/trajectories_LabB.png)
 
+## R06 imaging API
+
+Start the local server from the repository root with the R04 checkpoint:
+
+```bash
+PYTHONPATH="$PWD/src" ORGANOID_IMAGING_CHECKPOINT="$PWD/reports/real_imaging/r04-unet/unet.pt" \
+  .venv-real/bin/python -m uvicorn organoid_portfolio.real_imaging.api:app --host 127.0.0.1 --port 8001
+```
+
+In another terminal, pass a supported image file as the raw request body:
+
+```bash
+curl -sS -H 'Content-Type: application/octet-stream' --data-binary @sample.tif \
+  'http://127.0.0.1:8001/imaging/analyze?method=unet'
+```
+
+The endpoint accepts `otsu`, `otsu_closed`, and `unet` and returns technical image checks and 2D morphology. Invalid images return HTTP 422, bodies above 20 MiB return 413, and an unavailable or unreadable U-Net checkpoint returns 503.
+
+The local integration check used held-out acquisitions `org05_wt2D_d02_LabA` and `org05_wt2D_d02_LabB` from the official ZIP. All three methods reproduced the pixel area and area fraction in the R04 per-image report for both acquisitions. The R04 checkpoint and split hashes matched the run manifest, and the R05 manifest matched the R04 metrics hash.
+
 The overlay and fixture tests derive from the AI-assisted Part II reference accompanying the FREScI portfolio.

@@ -2,6 +2,7 @@
 import os
 from functools import lru_cache
 from pathlib import Path
+from pickle import UnpicklingError
 from fastapi import FastAPI, HTTPException, Request
 import numpy as np
 from .data import image_array
@@ -24,9 +25,9 @@ async def analyze(request: Request, method: str='otsu'):
         raise HTTPException(422,'Unknown method')
     buf=bytearray()
     async for chunk in request.stream():
-        buf.extend(chunk)
-        if len(buf)>20*1024*1024:
+        if len(buf) + len(chunk) > 20 * 1024 * 1024:
             raise HTTPException(413,'Maximum 20 MiB')
+        buf.extend(chunk)
     try:
         x=image_array(bytes(buf))
         if x.size>4_000_000 or np.ptp(x)==0:
@@ -36,7 +37,7 @@ async def analyze(request: Request, method: str='otsu'):
     if method=='unet':
         try:
             pred=predict(model(),x)
-        except (KeyError, OSError, RuntimeError) as e:
+        except (KeyError, OSError, RuntimeError, EOFError, ValueError, UnpicklingError) as e:
             raise HTTPException(503,'Checkpoint unavailable') from e
     else:
         pred=classical(x,method)

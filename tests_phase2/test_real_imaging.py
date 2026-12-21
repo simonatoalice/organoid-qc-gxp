@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from organoid_portfolio.real_imaging.data import manifest, parse_id, pair
 from organoid_portfolio.real_imaging.analysis import classical, scores, grouped_split, longitudinal
 from organoid_portfolio.real_imaging.run import run
-from organoid_portfolio.real_imaging.api import app
+from organoid_portfolio.real_imaging.api import app, model
 
 
 def fixture_archive(path):
@@ -58,6 +58,26 @@ def test_api():
     response=client.post('/imaging/analyze',content=b.getvalue())
     assert response.status_code==200
     assert response.json()['morphology']['area_px']>0
+
+
+@pytest.mark.parametrize("checkpoint_state", ["missing", "corrupt"])
+def test_unet_checkpoint_unavailable(tmp_path, monkeypatch, checkpoint_state):
+    checkpoint = tmp_path / "weights.pt"
+    if checkpoint_state == "corrupt":
+        checkpoint.write_bytes(b"invalid checkpoint")
+    monkeypatch.setenv("ORGANOID_IMAGING_CHECKPOINT", str(checkpoint))
+    model.cache_clear()
+    image = np.zeros((32, 32), dtype=np.uint8)
+    image[8:24, 8:24] = 180
+    with io.BytesIO() as raw:
+        Image.fromarray(image).save(raw, format="PNG")
+        response = TestClient(app).post("/imaging/analyze?method=unet", content=raw.getvalue())
+    assert response.status_code == 503
+
+
+def test_api_rejects_oversized_body():
+    response = TestClient(app).post("/imaging/analyze", content=b"0" * (20 * 1024 * 1024 + 1))
+    assert response.status_code == 413
 
 
 @pytest.mark.parametrize("baselines_only", [False, True])
