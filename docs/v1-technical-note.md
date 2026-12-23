@@ -34,4 +34,4 @@ FastAPI serves the saved fusion checkpoint. It receives six numeric features and
 
 On 14 December 2026, the pipeline was rebuilt from a clean export of commit `613bbbc` on macOS with Python 3.12.8 and dependencies freshly installed from `poetry.lock`. The run reproduced the reported QC counts, donor split, model F1 scores, and stress-test F1 scores. All seven tests passed.
 
-V2 will use real brightfield images and reference masks for a separate segmentation and longitudinal measurement experiment. Its evaluation concerns segmentation and 2D morphology under acquisition changes. AI assistance was used for development, review, and documentation.
+V2 evaluated segmentation and longitudinal 2D morphology using real brightfield images and reference masks from two laboratories. The V2 technical note describes the protocol, results, and limitations. AI assistance was used for development, review, and documentation. [V2 technical note](v2-technical-note.md)

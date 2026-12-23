@@ -7,8 +7,8 @@ A research portfolio prototype for the FREScI PhD application. V1 uses synthetic
 Install Git and Python 3.12. To get the development branch, run
 
 ```bash
-git clone --branch develop https://github.com/alicesimonato/organoid-qc-gxp.git
-cd organoid-qc-gxp
+git clone https://github.com/simonatoalice/organoid-qc-portfolio.git
+cd organoid-qc-portfolio
 ```
 
 If you already have a clone, run `git switch develop` and `git pull --ff-only` from its root.
